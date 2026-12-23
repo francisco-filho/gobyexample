@@ -1,6 +1,10 @@
 package url
 
-import "fmt"
+import (
+	"fmt"
+	"errors"
+	"strings"
+)
 
 type URL struct {
 	Scheme string
@@ -9,10 +13,18 @@ type URL struct {
 }
 
 func Parse(urlstr string) (*URL, error){
+	scheme, after, found := strings.Cut(urlstr, "://")
+
+	if !found {
+		return nil, errors.New("scheme absent")
+	}
+
+	host, path, _ := strings.Cut(after, "/")
+
 	return &URL{
-		Scheme: "https",
-		Host: "github.com",
-		Path: "francisco-filho",
+		Scheme: scheme,
+		Host: host,
+		Path: path,
 	}, nil
 }
 

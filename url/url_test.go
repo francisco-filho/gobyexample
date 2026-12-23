@@ -22,6 +22,26 @@ func TestParse(t *testing.T){
 	}
 }
 
+func TestParseWithoutPath(t *testing.T){
+	const uri = "https://github.com"
+
+	got, err := Parse(uri)
+
+	if err != nil {
+		t.Errorf("Parse(%q): err=%q", uri, err)
+	}
+
+	want := &URL{
+		Scheme: "https",
+		Host: "github.com",
+		Path: "",
+	}
+
+	if *got != *want {
+		t.Errorf("Parse(%q):\nwant:%#v\ngot:%#v\n", uri, want, got)
+	}
+}
+
 func TestURLString(t *testing.T){
 	u := &URL{Scheme: "https", Host: "github.com", Path: "francisco-filho", }
 
